@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install oh-my-deck
+Comment=One library for all your games on the Steam Deck
+Exec=bash -o pipefail -c "curl -fsSL --proto '=https' --proto-redir '=https' --max-time 30 https://pdrd.github.io/oh-my-deck-public/install.sh | bash || kdialog --title oh-my-deck --error 'The download server cannot be reached. Check the Wi-Fi and try again.'"
+Icon=applications-games
+Terminal=false
+StartupNotify=false
+Categories=Game;

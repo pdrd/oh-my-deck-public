@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="hardlight" data-style="hard">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>oh-my-deck</title>
+<meta name="description" content="One library for Steam, Epic, EA and Ubisoft on the Steam Deck.">
+<meta property="og:title" content="oh-my-deck">
+<meta property="og:description" content="One library for Steam, Epic, EA and Ubisoft on the Steam Deck.">
+<meta property="og:image" content="https://pdrd.github.io/oh-my-deck-public/shots/preview.jpg">
+<meta property="og:url" content="https://pdrd.github.io/oh-my-deck-public/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0812">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family: Oxanium; font-weight: 500; src: url(fonts/Oxanium-Medium.ttf); font-display: swap; }
+  @font-face { font-family: Oxanium; font-weight: 800; src: url(fonts/Oxanium-ExtraBold.ttf); font-display: swap; }
+  @font-face { font-family: Rounded; font-weight: 500; src: url(fonts/MPLUSRounded1c-Medium.ttf); font-display: swap; }
+  @font-face { font-family: Rounded; font-weight: 800; src: url(fonts/MPLUSRounded1c-ExtraBold.ttf); font-display: swap; }
+  @font-face { font-family: Alegreya; font-weight: 500; src: url(fonts/AlegreyaSans-Medium.ttf); font-display: swap; }
+  @font-face { font-family: Alegreya; font-weight: 800; src: url(fonts/AlegreyaSans-Bold.ttf); font-display: swap; }
+  @font-face { font-family: Chakra; font-weight: 500 800; src: url(fonts/ChakraPetch-SemiBold.ttf); font-display: swap; }
+  @font-face { font-family: Saira; font-weight: 500; src: url(fonts/SairaCondensed-Medium.ttf); font-display: swap; }
+  @font-face { font-family: Saira; font-weight: 800; src: url(fonts/SairaCondensed-Bold.ttf); font-display: swap; }
+  @font-face { font-family: Antonio; src: url(fonts/Antonio-Bold.ttf); font-display: swap; }
+  @font-face { font-family: Gravitas; src: url(fonts/GravitasOne-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Abril; src: url(fonts/AbrilFatface-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Metamorphous; src: url(fonts/Metamorphous-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Caveat Brush; src: url(fonts/CaveatBrush-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Oswald; src: url(fonts/Oswald-Medium.ttf); font-display: swap; }
+  @font-face { font-family: Saira Light; src: url(fonts/SairaCondensed-Light.ttf); font-display: swap; }
+  @font-face { font-family: Big Shoulders; src: url(fonts/BigShouldersDisplay-Black.ttf); font-display: swap; }
+  @font-face { font-family: Jersey; src: url(fonts/Jersey15-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Marcellus; src: url(fonts/Marcellus-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Lilita; src: url(fonts/LilitaOne-Regular.ttf); font-display: swap; }
+  @font-face { font-family: Archivo; src: url(fonts/Archivo-ExtraBold.ttf); font-display: swap; }
+  @font-face { font-family: Kanit; src: url(fonts/Kanit-BoldItalic.ttf); font-display: swap; }
+
+  :root { --bg: #0a0812; --card: #120f1d; --line: #3d3159; --text: #f7f4ff; --muted: #cfc6e2; --dim: #9e9aa8;
+          --accent: #c48fff; --on: #f7f4ff; --onInk: #050409; --r: 0px; --k: 1;
+          --display: Oxanium, system-ui, sans-serif; --ui: Oxanium, system-ui, sans-serif; --scene: none; }
+  [data-theme=shiba] { --bg: #f9ece8; --card: #fffaf5; --line: #e3cfd8; --text: #46323d; --muted: #5d4553; --dim: #6b5262;
+          --accent: #a03b5a; --on: #a03b5a; --onInk: #fffaf5; --r: 20px; --k: 1; --display: Rounded, system-ui, sans-serif; --ui: Rounded, system-ui, sans-serif; --scene: url(shots/shiba-scene.webp); }
+  [data-theme=miso] { --bg: #f7ebdd; --card: #fffaf3; --line: #dfcbb7; --text: #3a2d30; --muted: #574439; --dim: #69544a;
+          --accent: #9c4228; --on: #9c4228; --onInk: #fffaf3; --r: 20px; --k: 1; --display: Rounded, system-ui, sans-serif; --ui: Rounded, system-ui, sans-serif; --scene: url(shots/miso-scene.webp); }
+  [data-theme=overdrive] { --bg: #0b0b0d; --card: #131309; --line: #4b4818; --text: #fcee21; --muted: #e6dd7a; --dim: #c9c14e;
+          --accent: #00e5ff; --on: #fcee21; --onInk: #0b0b0d; --k: 1.12; --display: Antonio, sans-serif; --ui: Chakra, system-ui, sans-serif; }
+  [data-theme=regent] { --bg: #0a2c32; --card: #0e1417; --line: #2c4246; --text: #fbf6ee; --muted: #dcebe7; --dim: #b4cbc8;
+          --accent: #ff8a80; --on: #b81528; --onInk: #fff; --r: 2px; --k: .84; --display: Gravitas, serif; --ui: Alegreya, system-ui, sans-serif; --scene: url(shots/regent-scene.webp); }
+  [data-theme=bounty] { --bg: #07223c; --card: #0b2c4c; --line: #1f4c74; --text: #fff6dc; --muted: #dbe7ee; --dim: #b9cfdd;
+          --accent: #f7cf7a; --on: #ecd29a; --onInk: #33200f; --r: 5px; --k: 1.04; --display: Abril, serif; --ui: Alegreya, system-ui, sans-serif; --scene: url(shots/bounty-scene.webp); }
+  [data-theme=bestiary] { --bg: #0b0e10; --card: #12181a; --line: #2c3533; --text: #f0ecdf; --muted: #cfd3cf; --dim: #aeb3ae;
+          --accent: #ff9a5c; --on: #7a1f12; --onInk: #fff1d8; --k: .92; --display: Metamorphous, serif; --ui: Alegreya, system-ui, sans-serif; --scene: url(shots/bestiary-scene.webp); }
+  [data-theme=lastcall] { --bg: #0d0f10; --card: #111516; --line: #46585a; --text: #f3e6cd; --muted: #dcd0b8; --dim: #c0b49e;
+          --accent: #ff8a4a; --on: #a4340c; --onInk: #fff8ea; --k: 1.12; --display: Caveat Brush, cursive; --ui: Alegreya, system-ui, sans-serif; --scene: url(shots/lastcall-scene.webp); }
+  [data-theme=raid] { --bg: #0c0d0c; --card: #121311; --line: #34352f; --text: #e9e4c9; --muted: #c9c6b4; --dim: #a3a192;
+          --accent: #9fb36a; --on: #c9c6b4; --onInk: #0c0d0c; --k: 1.12; --display: Saira, sans-serif; --ui: Saira, system-ui, sans-serif; }
+  [data-theme=quarantine] { --bg: #0b0c0a; --card: #11120f; --line: #34362f; --text: #f3f1ea; --muted: #d8d5ca; --dim: #b3b1a5;
+          --accent: #d9ad6e; --on: #8a3413; --onInk: #fff6ea; --r: 0px; --k: 0.98; --display: Oswald, system-ui, sans-serif; --ui: Alegreya, system-ui, sans-serif; --scene: url(shots/quarantine-scene.webp); }
+  [data-theme=penance] { --bg: #04070e; --card: #090f1a; --line: #22344e; --text: #eef5ff; --muted: #c3d6f2; --dim: #93aed4;
+          --accent: #7cc0ff; --on: #0e4a94; --onInk: #ffffff; --r: 0px; --k: 1.14; --display: Saira Light, system-ui, sans-serif; --ui: Saira, system-ui, sans-serif; --scene: url(shots/penance-scene.webp); }
+  [data-theme=heatwave] { --bg: #1c0a2c; --card: #2b1040; --line: #5a2c74; --text: #ffffff; --muted: #f6dcef; --dim: #dfb6dc;
+          --accent: #ffb3d6; --on: #a81f72; --onInk: #ffffff; --r: 14px; --k: 1.2; --display: Big Shoulders, system-ui, sans-serif; --ui: Saira, system-ui, sans-serif; --scene: url(shots/heatwave-scene.webp); }
+  [data-theme=overworld] { --bg: #1b1a17; --card: #2a2824; --line: #4a463f; --text: #ffffff; --muted: #ece4d2; --dim: #cfc8b8;
+          --accent: #a9e86a; --on: #3f5a28; --onInk: #ffffff; --r: 0px; --k: 1.2; --display: Jersey, system-ui, sans-serif; --ui: Jersey, system-ui, sans-serif; --scene: url(shots/overworld-scene.webp); }
+  [data-theme=threelanes] { --bg: #050f1a; --card: #0a1826; --line: #24394a; --text: #f6ecd2; --muted: #d6cfb8; --dim: #b1ad98;
+          --accent: #dcb66c; --on: #0b4a58; --onInk: #f4fdff; --r: 2px; --k: 1; --display: Marcellus, system-ui, sans-serif; --ui: Alegreya, system-ui, sans-serif; --scene: url(shots/threelanes-scene.webp); }
+  [data-theme=storm] { --bg: #141a6e; --card: #1b2288; --line: #3a46b8; --text: #ffffff; --muted: #e2e8ff; --dim: #c5d0ff;
+          --accent: #ffe45c; --on: #fff36b; --onInk: #141a6e; --r: 6px; --k: 1; --display: Lilita, system-ui, sans-serif; --ui: Chakra, system-ui, sans-serif; --scene: url(shots/storm-scene.webp); }
+  [data-theme=matchday] { --bg: #07100e; --card: #0d1a17; --line: #243a34; --text: #f4fbf8; --muted: #d3e2dc; --dim: #a9bdb6;
+          --accent: #3cf3a8; --on: #1cf09a; --onInk: #04130d; --r: 0px; --k: 0.92; --display: Archivo, system-ui, sans-serif; --ui: Oxanium, system-ui, sans-serif; --scene: url(shots/matchday-scene.webp); }
+  [data-theme=festival] { --bg: #1c1030; --card: #281844; --line: #493272; --text: #ffffff; --muted: #efe2f7; --dim: #d6c2e6;
+          --accent: #ffa3c2; --on: #c80f4e; --onInk: #ffffff; --r: 4px; --k: 0.94; --display: Kanit, system-ui, sans-serif; --ui: Chakra, system-ui, sans-serif; --scene: url(shots/festival-scene.webp); }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; color: var(--text); font: 500 19px/1.5 var(--ui); padding-bottom: calc(84px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+  .sky { position: absolute; inset: 0 0 auto; height: min(820px, 120vh); overflow: hidden; z-index: -1; }
+  .sky::before { content: ""; position: absolute; inset: 0; background: var(--scene) center / cover; opacity: .8; }
+  .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--bg) 45%, transparent), var(--bg)); }
+  .bits { position: absolute; left: 0; right: 0; top: 0; color: var(--accent); opacity: .13; font: 17px/40px ui-monospace, monospace;
+          white-space: pre; letter-spacing: 6px; animation: drift 40s linear infinite; }
+  [data-style=soft] .bits { display: none; }
+  @keyframes drift { to { transform: translateY(-400px); } }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+  /* The app's own plate: a cut corner in the hard themes, a round one in the others. */
+  .plate { background: var(--card); border-radius: var(--r); }
+  [data-style=hard] .plate { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  [data-style=soft] .plate { box-shadow: inset 0 0 0 1.5px var(--line); }
+
+  .top { display: flex; align-items: center; gap: 12px; padding: 22px 0 0; font-weight: 800; font-size: 20px; }
+  .top img { width: 40px; height: 40px; }
+  .top span { margin-left: auto; font-weight: 500; font-size: 17px; color: var(--muted); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 44px 0 0; }
+  h1, h2 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap: balance; }
+  h1 { font-size: calc(clamp(40px, 11vw, 74px) * var(--k)); line-height: 1.06; }
+  h2 { font-size: calc(clamp(29px, 6vw, 42px) * var(--k)); line-height: 1.15; }
+  .lead { margin: 18px 0 0; max-width: 32em; color: var(--muted); font-size: 21px; }
+
+  .go { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 66px; margin-top: 26px; padding: 14px 34px 14px 24px;
+        background: var(--on); color: var(--onInk); border-radius: var(--r); font-size: 22px; font-weight: 800; line-height: 1.2; text-decoration: none; }
+  [data-style=hard] .go { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .go:hover { filter: brightness(1.12); }
+  .key { flex: none; display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 7px; border-radius: 16px;
+         font: 800 16px/1 var(--ui); background: #6fd65e; color: #050409; }
+  .key.flat { border-radius: 7px; background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--dim); }
+  .there { margin: 16px 0 0; color: var(--muted); font-size: 18px; }
+  .there b { display: block; color: var(--text); overflow-wrap: anywhere; user-select: all; }
+
+  .pages { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 6px; margin: 0 0 18px; }
+  .pages button { min-height: 48px; padding: 8px 24px; border: 0; border-radius: var(--r); cursor: pointer; background: none; color: var(--muted); font: 800 19px/1 var(--ui); }
+  .pages button:hover { color: var(--text); }
+  .pages button[aria-pressed=true] { background: var(--on); color: var(--onInk); }
+  [data-style=hard] .pages button { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  .deck { position: relative; width: 100%; padding: 8px; border-radius: 20px; background: #17161b; box-shadow: 0 0 0 1px #35333c, 0 26px 60px rgba(0,0,0,.4); }
+  .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #000; cursor: pointer; touch-action: pan-y; }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+  .screen img.show { opacity: 1; }
+  .side { display: none; }
+
+  .themes { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; padding: 0; border: 0; }
+  .themes button { display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 11px 8px 9px; border: 0; border-radius: var(--r); cursor: pointer;
+                   background: var(--card); color: var(--text); font: 500 16px/1 var(--ui); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .themes i { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1.5px rgba(128,128,128,.55); }
+  .themes button[aria-pressed=true] { background: var(--on); color: var(--onInk); box-shadow: none; }
+  .small { margin: 14px 0 0; color: var(--dim); font-size: 16px; }
+
+  section { margin-top: 92px; }
+  .rows { margin: 28px 0 0; padding: 6px 0; }
+  .rows div { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: center; padding: 17px 24px; }
+  .rows div + div { border-top: 1px solid var(--line); }
+  .rows dt { font-weight: 800; font-size: 21px; }
+  .rows dd { margin: 0; color: var(--muted); }
+  .rows dd:last-child { grid-column: 2; grid-row: 1 / 3; color: var(--accent); font-weight: 800; text-align: right; }
+
+  ol { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: step; }
+  li { counter-increment: step; position: relative; padding: 0 0 30px 74px; }
+  li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 48px; height: 48px; display: grid; place-items: center;
+               background: var(--card); color: var(--accent); border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--line); font: 800 23px/1 var(--display); }
+  li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 54px; bottom: 10px; width: 2px; background: var(--line); }
+  li b { display: block; font-size: 21px; }
+  li span { color: var(--muted); }
+  .address { display: inline-block; margin-top: 10px; padding: 11px 18px; color: var(--text) !important; font-weight: 800; overflow-wrap: anywhere; user-select: all; }
+
+  .two { display: grid; gap: 44px; }
+  .two p, details p { color: var(--muted); margin: 12px 0 0; }
+  .two b { color: var(--text); }
+  a { color: var(--accent); }
+  details { margin-top: 56px; }
+  summary { cursor: pointer; font-weight: 800; padding: 8px 0; }
+  code { display: block; margin-top: 12px; padding: 14px 18px; overflow-x: auto; font: 15px/1.5 ui-monospace, monospace; }
+
+  .hints { position: fixed; z-index: 5; inset: auto 0 0; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .hints .wrap { display: flex; align-items: center; gap: 10px; min-height: 60px; }
+  .hints a, .hints button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 6px; border: 0; background: none; color: var(--text); font: 500 17px/1 var(--ui); text-decoration: none; cursor: pointer; }
+  .hints .l { margin-left: auto; }
+  .hints output { min-width: 6.2em; text-align: center; color: var(--muted); font-size: 17px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  @media (min-width: 700px) {
+    .two { grid-template-columns: 1fr 1fr; }
+    .deck { display: grid; grid-template-columns: 13% 1fr 13%; padding: 2.2% 0; border-radius: 74px / 96px; }
+    .side { display: block; position: relative; }
+    .stick, .pad, .dpad, .abxy { position: absolute; left: 50%; transform: translateX(-50%); }
+    .stick { top: 26%; width: 48%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#2d2b33 52%, #0c0b0f 54%); box-shadow: 0 0 0 1px #3b3843; }
+    .pad { top: 55%; width: 54%; aspect-ratio: 1; border-radius: 14%; background: #1f1d24; box-shadow: inset 0 0 0 1px #3b3843; }
+    .dpad { top: 5%; width: 40%; aspect-ratio: 1; background: linear-gradient(#34313b, #34313b) center / 34% 100% no-repeat, linear-gradient(#34313b, #34313b) center / 100% 34% no-repeat; }
+    .abxy { top: 3%; width: 46%; aspect-ratio: 1; background: radial-gradient(circle at 50% 15%, #f2c14e 13%, transparent 14%), radial-gradient(circle at 85% 50%, #ff5c5c 13%, transparent 14%), radial-gradient(circle at 50% 85%, #6fd65e 13%, transparent 14%), radial-gradient(circle at 15% 50%, #4d9df5 13%, transparent 14%); }
+  }
+  @media (min-width: 1000px) {
+    .hero { padding-top: 58px; }
+    .words { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 60px; align-items: end; }
+    .words .act { justify-self: end; }
+    .go { margin-top: 0; }
+    .install { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+    .install ol { margin-top: 6px; }
+  }
+  @media (max-width: 699px) {
+    .go { width: 100%; padding: 14px 18px; gap: 11px; font-size: clamp(16px, 4.9vw, 20px); }
+    .pages { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0; margin-bottom: 14px; }
+    .pages button { padding: 8px clamp(8px, 2.6vw, 16px); font-size: clamp(15px, 4.3vw, 18px); }
+    .themes { flex-wrap: nowrap; overflow-x: auto; margin: 18px -22px 0; padding: 4px 22px 8px; scrollbar-width: none; }
+    .themes button { flex: none; }
+    .rows div { padding: 15px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="sky" aria-hidden="true"><div class="bits"></div></div>
+
+<main class="wrap">
+  <div class="top"><img src="icon.png" alt="">oh-my-deck<span>0.9.1, free</span></div>
+
+  <div class="hero">
+    <div class="words">
+      <div>
+        <h1>All your games in one place</h1>
+        <p class="lead">One library for Steam, Epic, EA and Ubisoft on the Steam Deck. Pick a game, press A, play.</p>
+      </div>
+      <div class="act">
+        <a class="go" href="oh-my-deck-install.desktop" download><span class="key">A</span>Download for Steam Deck</a>
+        <p class="there">On the Deck, open this page:<b>pdrd.github.io/oh-my-deck-public</b></p>
+      </div>
+    </div>
+
+    <div>
+      <div class="pages" role="group" aria-label="Screen"></div>
+      <div class="deck">
+        <div class="side" aria-hidden="true"><div class="dpad"></div><div class="stick"></div><div class="pad"></div></div>
+        <div class="screen"><img class="show" src="shots/hardlight-home.webp" width="1280" height="800" alt="Home in the Hardlight theme"></div>
+        <div class="side" aria-hidden="true"><div class="abxy"></div><div class="stick"></div><div class="pad"></div></div>
+      </div>
+      <div class="themes" role="group" aria-label="Theme"></div>
+      <p class="small">Seventeen themes come with it. Pick one and this page wears it too.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>What you get</h2>
+    <dl class="rows plate">
+      <div><dt>One library</dt><dd>Every installed game in one grid, whichever store it came from.</dd><dd>4 stores</dd></div>
+      <div><dt>Themes</dt><dd>Not just other colours. Most of them have a home page of their own.</dd><dd>17</dd></div>
+      <div><dt>On the TV</dt><dd>Dock the Deck and it changes to a layout made for the couch.</dd><dd>Automatic</dd></div>
+      <div><dt>Controllers</dt><dd>Every connected controller can drive it, not only the first.</dd><dd>All of them</dd></div>
+      <div><dt>Updates</dt><dd>The app tells you about a new version. If you do not like it, go back.</dd><dd>In the app</dd></div>
+    </dl>
+  </section>
+
+  <section class="install" id="install">
+    <div>
+      <h2>How to install</h2>
+      <p class="lead">No password, no command line. The first time downloads about 1 GB, updates are small.</p>
+    </div>
+    <ol>
+      <li><b>Switch to the desktop</b><span>On the Deck, press the STEAM button, then Power, then “Switch to Desktop”.</span></li>
+      <li><b>Open this page there</b><span>Start the web browser and type:</span><br><span class="address plate">pdrd.github.io/oh-my-deck-public</span></li>
+      <li><b>Press the download button</b><span>The file lands in the Downloads folder.</span></li>
+      <li><b>Open the file with a double-click</b><span>If the Deck asks, choose “Continue”.</span></li>
+      <li><b>Let it guide you</b><span>oh-my-deck starts and helps with Game Mode and your launchers.</span></li>
+    </ol>
+  </section>
+
+  <section class="two">
+    <div><h2>Back to Steam</h2><p>Hold the STEAM button in oh-my-deck and Steam starts. Hold it in a game and the game is closed. To get back from Steam, switch to the desktop and then to Game Mode again.</p></div>
+    <div><h2>Remove it</h2><p>Open <b>oh-my-deck — Uninstall</b> in Desktop Mode. Your games stay.</p></div>
+  </section>
+
+  <section class="two">
+    <div><h2>Good to know</h2><p>It is made for the Steam Deck, LCD and OLED, and needs about 3 GB. Epic, EA and Ubisoft games show up once they are installed through the launchers that oh-my-deck sets up. It is still young: not every game has been tried.</p><p>It starts games, reads the controller itself and runs programs outside its sandbox, so it can do what you can do on the Deck.</p></div>
+    <div><h2>What it connects to</h2><p>This address, for new versions. The Steam store, with the names of games that lack a picture. GitHub, for Proton versions. Epic, EA and Ubisoft, when you set their launchers up.</p><p>No account, no tracking. A problem report is saved on the Deck and never sent by itself.</p></div>
+  </section>
+
+  <details>
+    <summary>Another way to install</summary>
+    <p><a href="oh-my-deck.flatpakref">This file</a> opens in Discover. Or in a terminal:</p>
+    <code class="plate">flatpak install --user -y https://pdrd.github.io/oh-my-deck-public/oh-my-deck.flatpakref</code>
+  </details>
+  <p class="small">Not affiliated with Valve, Epic, EA or Ubisoft. Their names and logos belong to them. <a href="THIRD-PARTY.md">Licences of what is inside</a></p>
+</main>
+
+<nav class="hints" aria-label="Actions"><div class="wrap">
+  <a href="#install"><span class="key">A</span>Install</a>
+  <button class="l" type="button" data-step="-1" aria-label="Previous theme"><span class="key flat">L1</span></button>
+  <output>Hardlight</output>
+  <button type="button" data-step="1" aria-label="Next theme"><span class="key flat">R1</span></button>
+</div></nav>
+
+<script>
+  const themes = [["hardlight","Hardlight","#0a0812","#c48fff"],["lastcall","Last Call","#125c62","#ff5a14"],
+    ["quarantine","Quarantine","#4c5443","#c2491b"],["penance","Penance","#0a1830","#2f8bff"],["heatwave","Heatwave","#ff7a4d","#8a2be2"],["overworld","Overworld","#5fa03a","#7a5230"],["threelanes","Three Lanes","#0a323c","#c8a04c"],["storm","Storm","#7a2ff0","#ffe11f"],["matchday","Matchday","#1ef29a","#5a2be0"],["festival","Festival","#ff2d6f","#2a1a5e"],
+    ["regent","Regent","#0f5a62","#b81528"],
+    ["bounty","Bounty","#0b4c7c","#ecd29a"],["bestiary","Bestiary","#12181a","#c2401c"],["overdrive","Overdrive","#fcee21","#00e5ff"],
+    ["shiba","Shiba","#f8dfc6","#a03b5a"],["miso","Miso","#f3d9b8","#3a2d30"],["raid","Raid","#c9c6b4","#4d5a2c"]];
+  const root = document.documentElement, screen = document.querySelector(".screen"), box = document.querySelector(".themes");
+  const pages = ["Home", "Library", "Launchers", "Settings"], tabs = document.querySelector(".pages");
+  let now = 0, page = 0;
+  const pictures = { "hardlight-home": screen.firstElementChild };
+  document.querySelector(".bits").textContent = Array.from({ length: 34 }, (_, r) => Array.from({ length: 110 }, (_, c) => "01 0x1F A0"[((r % 10) * 7 + c * 13 + (c * c) % 11) % 10]).join("")).join("\n");
+  const nameOf = (t, p) => themes[t][0] + "-" + pages[p].toLowerCase();
+  function picture(t, p) {
+    const id = nameOf(t, p);
+    if (!pictures[id]) {
+      const i = pictures[id] = new Image(1280, 800);
+      i.alt = pages[p] + " in the " + themes[t][1] + " theme"; i.src = "shots/" + id + ".webp"; screen.append(i);
+    }
+    return pictures[id];
+  }
+  function draw() {
+    const id = nameOf(now, page), p = picture(now, page);
+    const show = () => {
+      if (nameOf(now, page) !== id) return;
+      Object.values(pictures).forEach(o => { o.classList.toggle("show", o === p); o.ariaHidden = o !== p; });
+      pages.forEach((_, n) => picture(now, n));   // the other screens of this theme, so that a press is instant
+    };
+    if (p.complete) { p.offsetWidth; show(); } else p.onload = show;   // offsetWidth: a new picture fades in too
+  }
+  function turn(i) {
+    page = (i + pages.length) % pages.length;
+    [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", n === page));
+    draw();
+  }
+  function wear(i, move) {
+    now = (i + themes.length) % themes.length;
+    const [key, name] = themes[now];
+    root.dataset.theme = key;
+    root.dataset.style = key === "hardlight" || key === "overdrive" ? "hard" : "soft";
+    document.querySelector("output").textContent = name;
+    [...box.children].forEach((b, n) => b.setAttribute("aria-pressed", n === now));
+    if (move) { const b = box.children[now]; box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); }
+    draw();
+    document.querySelector("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--bg").trim();
+  }
+  pages.forEach((name, i) => {
+    const e = document.createElement("button"); e.type = "button"; e.textContent = name;
+    e.onclick = () => turn(i); tabs.append(e);
+  });
+  // A tap on the screen is the next one, a swipe goes either way.
+  let from = null;
+  screen.onpointerdown = e => from = e.clientX;
+  screen.onpointerup = e => { if (from === null) return; const d = e.clientX - from; from = null; turn(page + (d > 40 ? -1 : 1)); };
+  screen.onpointercancel = () => from = null;
+  screen.ondragstart = e => e.preventDefault();
+  themes.forEach(([key, name, a, b], i) => {
+    const e = document.createElement("button"); e.type = "button";
+    e.innerHTML = `<i style="--a:${a};--b:${b}"></i>${name}`;
+    e.onclick = () => wear(i, true); box.append(e);
+  });
+  document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => wear(now + +b.dataset.step, true));
+  addEventListener("keydown", e => { if (!e.altKey && !e.metaKey && !e.ctrlKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) wear(now + (e.key === "ArrowRight" ? 1 : -1), true); });
+  // #lastcall, or #lastcall-library
+  const [wanted, screenName] = location.hash.slice(1).split("-");
+  const asked = themes.findIndex(t => t[0] === wanted);
+  now = Math.max(0, asked);
+  turn(Math.max(0, pages.findIndex(p => p.toLowerCase() === screenName)));
+  wear(Math.max(0, asked), false);
+</script>
+</html>
